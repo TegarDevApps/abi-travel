@@ -8,6 +8,6 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const supabase = createClient(
-  supabaseUrl || 'https://placeholder.supabase.co', 
-  supabaseAnonKey || 'placeholder-anon-key'
+  supabaseUrl || 'https://aegvojodllwtdtxqxbjs.supabase.co',
+  supabaseAnonKey || 'sb_publishable_zLLBu38lghZ0EmIgXQNaAQ_D5kxO1Vg'
 )
