@@ -15,8 +15,8 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   className = '',
   count = 1
 }) => {
-  // Animasi halus skeleton-pulse (bukan spinner polos)
-  const baseStyles = 'bg-gradient-to-r from-surface-sunken via-border to-surface-sunken skeleton-pulse rounded-sm'
+  // Animasi halus skeleton-pulse dengan dark luxury navy gradient
+  const baseStyles = 'bg-gradient-to-r from-[#1A162C] via-[#272140] to-[#1A162C] skeleton-pulse rounded-xl'
 
   const renderSingle = (index: number) => {
     const style: React.CSSProperties = {}
@@ -37,16 +37,16 @@ export const Skeleton: React.FC<SkeletonProps> = ({
       return (
         <div 
           key={index}
-          className={`bg-surface border border-border rounded-md p-6 flex flex-col gap-4 shadow-xs ${className}`}
+          className={`bg-[#141221] border border-white/10 rounded-2xl p-6 flex flex-col gap-4 shadow-xl ${className}`}
         >
-          <div className={`${baseStyles} w-full h-44 rounded-sm`} />
+          <div className={`${baseStyles} w-full h-44 rounded-xl`} />
           <div className="space-y-2 mt-2">
             <div className={`${baseStyles} h-5 w-3/4`} />
             <div className={`${baseStyles} h-3.5 w-1/2`} />
           </div>
-          <div className="pt-4 border-t border-border flex items-center justify-between mt-auto">
+          <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
             <div className={`${baseStyles} h-6 w-1/3`} />
-            <div className={`${baseStyles} h-9 w-24 rounded-sm`} />
+            <div className={`${baseStyles} h-9 w-24 rounded-xl`} />
           </div>
         </div>
       )
@@ -54,7 +54,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
     if (variant === 'table-row') {
       return (
-        <div key={index} className={`flex items-center justify-between p-4 border-b border-border gap-4 ${className}`}>
+        <div key={index} className={`flex items-center justify-between p-4 border-b border-white/5 gap-4 ${className}`}>
           <div className="flex items-center gap-3 flex-1">
             <div className={`${baseStyles} w-8 h-8 rounded-full`} />
             <div className="space-y-1.5 flex-1 max-w-[240px]">
@@ -62,19 +62,19 @@ export const Skeleton: React.FC<SkeletonProps> = ({
               <div className={`${baseStyles} h-3 w-1/2`} />
             </div>
           </div>
-          <div className={`${baseStyles} h-6 w-20 rounded-sm hidden sm:block`} />
-          <div className={`${baseStyles} h-6 w-24 rounded-sm`} />
-          <div className={`${baseStyles} h-4 w-12 rounded-sm hidden md:block`} />
+          <div className={`${baseStyles} h-6 w-20 rounded-xl hidden sm:block`} />
+          <div className={`${baseStyles} h-6 w-24 rounded-xl`} />
+          <div className={`${baseStyles} h-4 w-12 rounded-xl hidden md:block`} />
         </div>
       )
     }
 
     if (variant === 'bento') {
       return (
-        <div key={index} className={`bg-surface border border-border rounded-md p-6 flex flex-col justify-between shadow-xs ${!height ? 'h-48' : ''} ${className}`} style={style}>
+        <div key={index} className={`bg-[#141221] border border-white/10 rounded-3xl p-6 flex flex-col justify-between shadow-xl ${!height ? 'h-48' : ''} ${className}`} style={style}>
           <div className="flex items-center justify-between">
             <div className={`${baseStyles} h-4 w-28`} />
-            <div className={`${baseStyles} w-10 h-10 rounded-sm`} />
+            <div className={`${baseStyles} w-10 h-10 rounded-xl`} />
           </div>
           <div className="space-y-2">
             <div className={`${baseStyles} h-8 w-1/2`} />

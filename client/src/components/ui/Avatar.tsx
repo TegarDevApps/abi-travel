@@ -56,7 +56,7 @@ export const Avatar: React.FC<AvatarProps> = ({
       <div
         className={`
           ${sizes[size]} rounded-full overflow-hidden flex items-center justify-center font-body
-          bg-primary-light text-primary-dark border border-primary/20 transition-all select-none
+          bg-[#5B4FE8]/25 text-white border border-[#5B4FE8]/50 shadow-[0_0_15px_rgba(91,79,232,0.3)] transition-all select-none
         `}
       >
         {src && !hasError ? (

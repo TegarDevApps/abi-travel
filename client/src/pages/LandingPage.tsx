@@ -24,6 +24,7 @@ import {
 import { Button, Card, Badge, Modal, Skeleton, useToast } from '../components/ui'
 import { useLanguage } from '../lib/language'
 import { supabase } from '../lib/supabase'
+import { useAuth } from '../providers/AuthProvider'
 
 interface Package {
   id: string
@@ -54,6 +55,7 @@ interface FAQItem {
 
 export const LandingPage: React.FC = () => {
   const { t, language } = useLanguage()
+  const { isAuthenticated } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
 
@@ -189,7 +191,11 @@ export const LandingPage: React.FC = () => {
       t("Memasuki Alur Booking VIP", "Entering VIP Booking Flow"),
       t(`Menyiapkan form registrasi tempat duduk untuk paket ${pkg.title}.`, `Preparing seat reservation form for ${pkg.title}.`)
     )
-    navigate(`/booking/checkout/${pkg.id}`)
+    if (!isAuthenticated) {
+      navigate('/login?redirect=' + encodeURIComponent(`/dashboard/jamaah/booking/${pkg.id}`))
+    } else {
+      navigate(`/dashboard/jamaah/booking/${pkg.id}`)
+    }
   }
 
   return (

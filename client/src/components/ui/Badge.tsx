@@ -19,13 +19,13 @@ export const Badge: React.FC<BadgeProps> = ({
   const baseStyles = 'inline-flex items-center justify-center font-body font-semibold tracking-wide rounded-lg whitespace-nowrap select-none transition-all shadow-2xs'
   
   const variants = {
-    success: 'bg-[#E6F7F0] text-[#14704B] border border-[#1E9E6B]/30',
-    warning: 'bg-[#FEF6E6] text-[#B87A0C] border border-[#E5A220]/30',
-    danger: 'bg-[#FCEEEA] text-[#B53232] border border-[#D64545]/30',
-    info: 'bg-[#EBF2FE] text-[#1E5DBC] border border-[#3B82F6]/30',
-    neutral: 'bg-[#F3F2F7] text-[#4E4B61] border border-[#D6D5E0]',
-    gold: 'bg-gradient-to-r from-[#FBF4E4] to-[#F9EBD3] text-[#A67520] border border-[#D4A24E]/40 font-bold',
-    primary: 'bg-[#EBF0FF] text-[#4134B5] border border-[#5B4FE8]/30 font-bold'
+    success: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.15)]',
+    warning: 'bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-[0_0_10px_rgba(245,158,11,0.15)]',
+    danger: 'bg-red-500/15 text-red-300 border border-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.15)]',
+    info: 'bg-blue-500/15 text-blue-300 border border-blue-500/30 shadow-[0_0_10px_rgba(59,130,246,0.15)]',
+    neutral: 'bg-white/10 text-zinc-300 border border-white/15',
+    gold: 'bg-[#D4A24E]/15 text-[#D4A24E] border border-[#D4A24E]/40 shadow-[0_0_15px_rgba(212,162,78,0.25)] font-bold',
+    primary: 'bg-[#5B4FE8]/20 text-[#A89FF5] border border-[#5B4FE8]/40 shadow-[0_0_15px_rgba(91,79,232,0.25)] font-bold'
   }
 
   const sizes = {

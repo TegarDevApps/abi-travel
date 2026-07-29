@@ -44,26 +44,26 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <div className={`
-      w-full bg-surface-elevated/40 border border-dashed border-border-strong rounded-md 
-      py-16 px-6 text-center flex flex-col items-center justify-center font-body animate-fade-in
+      w-full bg-[#141221] border border-dashed border-white/15 rounded-3xl 
+      py-16 px-6 text-center flex flex-col items-center justify-center font-body animate-fade-in shadow-xl
       ${className}
     `}>
       {/* Decorative Icon Container */}
       <div className="relative mb-5 flex items-center justify-center">
-        <div className="w-16 h-16 rounded-full bg-primary-light/40 border border-primary/20 flex items-center justify-center shadow-xs">
+        <div className="w-16 h-16 rounded-full bg-[#5B4FE8]/20 border border-[#5B4FE8]/40 flex items-center justify-center shadow-lg">
           {renderIcon()}
         </div>
-        <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent-gold-light border border-accent-gold/40 flex items-center justify-center">
-          <span className="w-2 h-2 rounded-full bg-accent-gold" />
+        <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#D4A24E]/20 border border-[#D4A24E]/40 flex items-center justify-center shadow-[0_0_10px_#D4A24E]">
+          <span className="w-2 h-2 rounded-full bg-[#D4A24E]" />
         </div>
       </div>
 
-      <h3 className="text-lg md:text-xl font-heading font-semibold text-ink max-w-sm">
+      <h3 className="text-lg md:text-xl font-heading font-semibold text-white max-w-sm">
         {title}
       </h3>
 
       {description && (
-        <p className="mt-2 text-sm text-ink-secondary max-w-md leading-relaxed">
+        <p className="mt-2 text-sm text-zinc-400 max-w-md leading-relaxed">
           {description}
         </p>
       )}

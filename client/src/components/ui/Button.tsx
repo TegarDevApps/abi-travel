@@ -25,10 +25,10 @@ export const Button: React.FC<ButtonProps> = ({
   
   const variants = {
     primary: 'bg-[#5B4FE8] text-white hover:bg-[#483DC7] shadow-[0_4px_14px_rgba(91,79,232,0.35)] hover:shadow-[0_6px_20px_rgba(91,79,232,0.5)] border border-[#5B4FE8]/20',
-    secondary: 'bg-white text-[#14121F] hover:bg-[#FAFAF9] border border-[#E0DFE8] hover:border-[#5B4FE8]/40 shadow-sm hover:shadow',
-    ghost: 'bg-transparent text-[#6B6880] hover:bg-[#5B4FE8]/10 hover:text-[#5B4FE8]',
+    secondary: 'bg-[#1A162C] text-white hover:bg-[#251F3C] border border-white/20 hover:border-[#D4A24E]/50 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_20px_rgba(212,162,78,0.2)] transition-all',
+    ghost: 'bg-transparent text-zinc-400 hover:bg-[#5B4FE8]/15 hover:text-white',
     danger: 'bg-[#D64545] text-white hover:bg-[#BA3434] shadow-[0_4px_12px_rgba(214,69,69,0.3)] hover:shadow-md border border-red-600/20',
-    gold: 'bg-gradient-to-r from-[#D4A24E] to-[#C08A33] text-white hover:from-[#DFAD56] hover:to-[#C7913A] shadow-[0_4px_14px_rgba(212,162,78,0.35)] hover:shadow-[0_6px_20px_rgba(212,162,78,0.45)] font-semibold border border-[#D4A24E]/30'
+    gold: 'bg-gradient-to-r from-[#D4A24E] to-[#C08A33] text-black hover:from-[#DFAD56] hover:to-[#C7913A] shadow-[0_4px_14px_rgba(212,162,78,0.35)] hover:shadow-[0_6px_20px_rgba(212,162,78,0.5)] font-bold border border-[#D4A24E]/30'
   }
 
   const sizes = {

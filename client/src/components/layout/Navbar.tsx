@@ -1,100 +1,158 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { Award, Globe, MessageCircle, Compass, Layers, PhoneCall } from 'lucide-react'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Award, Globe, MessageCircle, Compass, Menu, X, LogIn, UserPlus } from 'lucide-react'
 import { Button, Badge } from '../ui'
 import { useLanguage } from '../../lib/language'
+import { useAuth } from '../../providers/AuthProvider'
 
 export const Navbar: React.FC = () => {
-  const { language, toggleLanguage, t } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
+  const { isAuthenticated, user } = useAuth()
+  const navigate = useNavigate()
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
 
-  const whatsappNumber = "6282221863509"
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    language === 'ID' 
-      ? "Halo Ustadz / Tim Ajak Abi Travel, saya ingin konsultasi eksklusif mengenai jadwal Paket Umrah VIP."
-      : "Hello Ajak Abi Travel Team, I would like to inquire about the VIP Umrah travel packages."
-  )}`
+  const dashboardPath = user ? `/dashboard/${user.role}` : '/login'
+
+  const navLinks = [
+    { href: '/', label: t('Beranda', 'Home') },
+    { href: '/paket', label: t('Katalog Paket', 'Packages') },
+    { href: '/tentang', label: t('Tentang Kami', 'About Us') },
+    { href: '/#faq-section', label: t('FAQ', 'FAQ') },
+  ]
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0D0B14]/85 backdrop-blur-xl border-b border-white/10 px-6 sm:px-10 py-3.5 transition-all">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-[#0D0B14]/85 backdrop-blur-xl border-b border-white/10 font-body">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
         
-        {/* Brand Logo & Accreditation */}
-        <Link to="/" className="flex items-center gap-4 group">
-          <img 
-            src="/abi-purple.png" 
-            alt="Ajak Abi Travel Logo" 
-            className="h-10 sm:h-11 w-auto object-contain brightness-150 group-hover:scale-105 transition-transform duration-300" 
-          />
-          <div className="hidden sm:flex flex-col border-l border-white/15 pl-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D4A24E] flex items-center gap-1.5 font-body">
-              <Award className="w-3.5 h-3.5 text-[#D4A24E]" /> {t('Kemenag PPIU No. U.448/2024', 'Official Ministry Lic. U.448/2024')}
-            </span>
-            <span className="text-[11px] text-zinc-400 font-medium">
-              {t('Executive Umrah & Haji Platform', 'Executive Umrah & Hajj Platform')}
-            </span>
+        {/* Left: Logo */}
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <img src="/abi-white-padded.png" alt="Ajak Abi Travel" className="h-8 w-auto object-contain brightness-125" />
+          <div className="hidden sm:block">
+            <p className="text-sm font-heading font-bold text-white leading-tight">Ajak Abi Travel</p>
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <Badge variant="gold" size="sm" className="!text-[9px] !py-0 !px-1.5 !rounded-md font-mono">
+                <Award className="w-2.5 h-2.5 mr-0.5" /> PPIU U.448/2024
+              </Badge>
+            </div>
           </div>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium font-body text-zinc-300">
-          <a href="#katalog-section" className="hover:text-[#D4A24E] transition-colors flex items-center gap-1.5">
-            <Compass className="w-4 h-4 text-[#5B4FE8]" /> {t('Katalog Paket', 'Package Catalog')}
-          </a>
-          <a href="#keunggulan-section" className="hover:text-[#D4A24E] transition-colors">
-            {t('Keunggulan VIP', 'VIP Privileges')}
-          </a>
-          <a href="#tracker-preview" className="hover:text-[#D4A24E] transition-colors flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-[#D4A24E]" /> {t('Road to Haramain', 'Road to Haramain')}
-            <Badge variant="gold" size="sm" className="!px-1.5 !py-0 !text-[10px]">Live</Badge>
-          </a>
-          <Link to="/dashboard/jamaah" className="hover:text-[#D4A24E] transition-colors flex items-center gap-1.5 font-bold text-[#D4A24E] bg-white/5 px-3 py-1 rounded-xl border border-[#D4A24E]/30">
-            👑 {t('Portal Jamaah', 'Jamaah Portal')}
-          </Link>
-          <Link to="/dashboard/admin" className="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-bold text-amber-300 bg-amber-500/10 px-3 py-1 rounded-xl border border-amber-500/30">
-            🛡️ {t('Admin HQ', 'Admin HQ')}
-          </Link>
-          <Link to="/portal/agent" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-xl border border-emerald-500/30">
-            🤝 {t('Portal Agent', 'Agent Portal')}
-          </Link>
-          <a href="#faq-section" className="hover:text-[#D4A24E] transition-colors">
-            {t('Tanya Jawab (FAQ)', 'FAQ')}
-          </a>
+        {/* Center: Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              className="px-3.5 py-2 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-all font-medium"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Action Controls & Bilingual Toggle */}
-        <div className="flex items-center gap-3">
-          {/* Language Switch */}
+        {/* Right: Actions */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Language Toggle */}
           <button
-            onClick={toggleLanguage}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition-all cursor-pointer"
-            title={t('Ganti ke Bahasa Inggris', 'Switch to Indonesian')}
+            onClick={() => setLanguage(language === 'ID' ? 'EN' : 'ID')}
+            className="p-2 rounded-xl hover:bg-white/10 text-zinc-400 cursor-pointer flex items-center gap-1"
           >
-            <Globe className="w-3.5 h-3.5 text-[#D4A24E]" />
-            <span>{language} / {language === 'ID' ? 'EN' : 'ID'}</span>
+            <Globe className="w-4 h-4" />
+            <span className="text-[10px] font-mono font-bold hidden sm:inline">{language}</span>
           </button>
 
-          {/* Direct WhatsApp Concierge Button */}
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            <Button 
-              variant="gold" 
-              size="sm" 
-              icon={<MessageCircle className="w-4 h-4 fill-white text-[#C08A33]" />}
-              className="!hidden sm:!inline-flex"
-            >
-              {t('Chat Ustadz / VIP Advisory', 'VIP Advisory Chat')}
-            </Button>
-            <Button 
-              variant="gold" 
-              size="sm" 
-              icon={<PhoneCall className="w-4 h-4" />}
-              className="sm:!hidden !p-2 !h-9 !w-9 !gap-0"
-            >
-              <span className="sr-only">Chat WA</span>
+          {/* Auth Buttons */}
+          {isAuthenticated ? (
+            <Link to={dashboardPath}>
+              <Button variant="gold" size="sm" className="!font-bold">
+                👑 {t('Dashboard', 'Dashboard')}
+              </Button>
+            </Link>
+          ) : (
+            <div className="hidden sm:flex items-center gap-2">
+              <Link to="/login">
+                <Button variant="secondary" size="sm" className="!bg-white/5 !text-zinc-300 hover:!text-white !border-white/15" icon={<LogIn className="w-3.5 h-3.5" />}>
+                  {t('Masuk', 'Sign In')}
+                </Button>
+              </Link>
+              <Link to="/register">
+                <Button variant="gold" size="sm" className="!font-bold" icon={<UserPlus className="w-3.5 h-3.5" />}>
+                  {t('Daftar', 'Register')}
+                </Button>
+              </Link>
+            </div>
+          )}
+
+          {/* WhatsApp */}
+          <a
+            href="https://wa.me/6282221863509?text=Halo%20Ajak%20Abi%20Travel"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex"
+          >
+            <Button variant="secondary" size="sm" className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 !text-xs">
+              <MessageCircle className="w-3.5 h-3.5 mr-1" /> WhatsApp
             </Button>
           </a>
-        </div>
 
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setIsMobileOpen(!isMobileOpen)}
+            className="lg:hidden p-2 rounded-xl hover:bg-white/10 text-zinc-400 cursor-pointer"
+          >
+            {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Drawer */}
+      {isMobileOpen && (
+        <div className="lg:hidden bg-[#0F0D18] border-t border-white/10 px-4 py-4 space-y-2 animate-fade-in">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => setIsMobileOpen(false)}
+              className="block px-4 py-3 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-white/5 font-medium"
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          <div className="pt-3 border-t border-white/10 space-y-2">
+            {isAuthenticated ? (
+              <Link to={dashboardPath} onClick={() => setIsMobileOpen(false)}>
+                <Button variant="gold" size="md" fullWidth>
+                  👑 {t('Buka Dashboard', 'Open Dashboard')}
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" onClick={() => setIsMobileOpen(false)}>
+                  <Button variant="secondary" size="md" fullWidth className="!bg-white/5 !text-white !border-white/15">
+                    {t('Masuk', 'Sign In')}
+                  </Button>
+                </Link>
+                <Link to="/register" onClick={() => setIsMobileOpen(false)}>
+                  <Button variant="gold" size="md" fullWidth className="mt-2">
+                    {t('Daftar Akun', 'Create Account')}
+                  </Button>
+                </Link>
+              </>
+            )}
+
+            <a
+              href="https://wa.me/6282221863509?text=Halo%20Ajak%20Abi%20Travel"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button variant="secondary" size="md" fullWidth className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 mt-2">
+                <MessageCircle className="w-4 h-4 mr-1.5" /> {t('WhatsApp Advisory', 'WhatsApp Advisory')}
+              </Button>
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   )
 }
