@@ -29,10 +29,11 @@ export const Navbar: React.FC = () => {
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src="/abi-white-padded.png" alt="Ajak Abi Travel" className="h-8 w-auto object-contain brightness-125" />
           <div className="hidden sm:block">
-            <p className="text-sm font-heading font-bold text-white leading-tight">Ajak Abi Travel</p>
+            <p className="text-sm font-heading font-bold text-white leading-tight whitespace-nowrap">Ajak Abi Travel</p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <Badge variant="gold" size="sm" className="!text-[9px] !py-0 !px-1.5 !rounded-md font-mono">
-                <Award className="w-2.5 h-2.5 mr-0.5" /> PPIU U.448/2024
+              <Badge variant="gold" size="sm" className="!text-[9px] !py-0.5 !px-1.5 !rounded-md font-mono flex items-center flex-row gap-1 whitespace-nowrap">
+                <Award className="w-2.5 h-2.5 shrink-0" />
+                <span>PPIU U.448/2024</span>
               </Badge>
             </div>
           </div>
@@ -62,33 +63,35 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Language Toggle */}
           <button
             onClick={() => setLanguage(language === 'ID' ? 'EN' : 'ID')}
-            className="p-2 rounded-xl hover:bg-white/10 text-zinc-400 cursor-pointer flex items-center gap-1"
+            className="p-2 rounded-xl hover:bg-white/10 text-zinc-400 cursor-pointer flex items-center gap-1 shrink-0"
           >
-            <Globe className="w-4 h-4" />
+            <Globe className="w-4 h-4 shrink-0" />
             <span className="text-[10px] font-mono font-bold hidden sm:inline">{language}</span>
           </button>
 
           {/* Auth Buttons */}
           {isAuthenticated ? (
-            <Link to={dashboardPath}>
-              <Button variant="gold" size="sm" className="!font-bold">
+            <Link to={dashboardPath} className="shrink-0">
+              <Button variant="gold" size="sm" className="!font-bold whitespace-nowrap">
                 👑 {t('Dashboard', 'Dashboard')}
               </Button>
             </Link>
           ) : (
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               <Link to="/login">
-                <Button variant="secondary" size="sm" className="!bg-white/5 !text-zinc-300 hover:!text-white !border-white/15" icon={<LogIn className="w-3.5 h-3.5" />}>
-                  {t('Masuk', 'Sign In')}
+                <Button variant="secondary" size="sm" className="!bg-white/5 !text-zinc-300 hover:!text-white !border-white/15 flex flex-row items-center gap-1.5 whitespace-nowrap">
+                  <LogIn className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t('Masuk', 'Sign In')}</span>
                 </Button>
               </Link>
               <Link to="/register">
-                <Button variant="gold" size="sm" className="!font-bold" icon={<UserPlus className="w-3.5 h-3.5" />}>
-                  {t('Daftar', 'Register')}
+                <Button variant="gold" size="sm" className="!font-bold flex flex-row items-center gap-1.5 whitespace-nowrap">
+                  <UserPlus className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t('Daftar', 'Register')}</span>
                 </Button>
               </Link>
             </div>
@@ -99,10 +102,11 @@ export const Navbar: React.FC = () => {
             href="https://wa.me/6282221863509?text=Halo%20Ajak%20Abi%20Travel"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex"
+            className="hidden sm:flex shrink-0"
           >
-            <Button variant="secondary" size="sm" className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 !text-xs">
-              <MessageCircle className="w-3.5 h-3.5 mr-1" /> WhatsApp
+            <Button variant="secondary" size="sm" className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 !text-xs flex flex-row items-center gap-1.5 whitespace-nowrap">
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp</span>
             </Button>
           </a>
 
