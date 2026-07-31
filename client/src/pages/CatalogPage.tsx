@@ -60,7 +60,7 @@ export const CatalogPage: React.FC = () => {
       quota: 40,
       quotaFilled: 32,
       highlights: ['Direct Makkah View', 'Kereta Cepat Haramain VIP', 'Bimbingan Ustadz Ahli Sunnah', 'Lounge VIP Bandara Ektatama'],
-      images: ['/kabah_hero_view_1785067658535.jpg', '/nabawi_mosque_view_1785067670331.jpg']
+      images: ['/images/kabah-hero.jpg', '/images/nabawi-view.jpg']
     },
     {
       id: 'REG-5501-WINTER',
@@ -76,7 +76,7 @@ export const CatalogPage: React.FC = () => {
       quota: 45,
       quotaFilled: 18,
       highlights: ['Hotel Bintang 5 Pelataran', 'Bus Luxury Mercedes-Benz', 'Ziarah Thaif VIP', 'Asuransi Kesehatan Kover Penuh'],
-      images: ['/nabawi_mosque_view_1785067670331.jpg', '/luxury_hotel_view_1785067736341.jpg']
+      images: ['/images/nabawi-view.jpg', '/images/luxury-hotel.jpg']
     },
     {
       id: 'HAJJ-2027-VIP',
@@ -92,7 +92,7 @@ export const CatalogPage: React.FC = () => {
       quota: 20,
       quotaFilled: 14,
       highlights: ['Visa Furoda Resmi Bergaransi', 'Maktab 111 VIP Mina', 'Dokter Pribadi & Paramedis 24 Jam', 'Manasik Eksklusif di HQ'],
-      images: ['/luxury_hotel_view_1785067736341.jpg', '/kabah_hero_view_1785067658535.jpg']
+      images: ['/images/luxury-hotel.jpg', '/images/kabah-hero.jpg']
     }
   ]
 
@@ -138,8 +138,8 @@ export const CatalogPage: React.FC = () => {
   return (
     <div className="pb-28">
       {/* Catalog Top Header */}
-      <div className="bg-[#14121F] border-b border-white/15 px-6 sm:px-10 py-16">
-        <div className="max-w-7xl mx-auto space-y-6">
+      <div className="bg-[#14121F] border-b border-white/15 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#D4A24E] bg-[#D4A24E]/10 px-3.5 py-1.5 rounded-full border border-[#D4A24E]/30">
             <Award className="w-4 h-4" /> KATALOG BERGARANSI 100% PASTI BERANGKAT • PPIU NO. U.448/2024
           </div>
@@ -194,7 +194,7 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {/* Package Roster List */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 mt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mt-12">
         {filteredPackages.length === 0 ? (
           <EmptyState
             title={t('Tidak Ada Paket Sesuai Pencarian Anda', 'No Packages Found Matching Query')}

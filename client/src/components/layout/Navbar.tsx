@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Award, Globe, MessageCircle, Compass, Menu, X, LogIn, UserPlus } from 'lucide-react'
 import { Button, Badge } from '../ui'
 import { useLanguage } from '../../lib/language'
@@ -9,6 +9,7 @@ export const Navbar: React.FC = () => {
   const { t, language, setLanguage } = useLanguage()
   const { isAuthenticated, user } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
 
   const dashboardPath = user ? `/dashboard/${user.role}` : '/login'
@@ -17,12 +18,12 @@ export const Navbar: React.FC = () => {
     { href: '/', label: t('Beranda', 'Home') },
     { href: '/paket', label: t('Katalog Paket', 'Packages') },
     { href: '/tentang', label: t('Tentang Kami', 'About Us') },
-    { href: '/#faq-section', label: t('FAQ', 'FAQ') },
+    { href: '/faq', label: t('FAQ', 'FAQ') },
   ]
 
   return (
     <header className="sticky top-0 z-50 bg-[#0D0B14]/85 backdrop-blur-xl border-b border-white/10 font-body">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
         
         {/* Left: Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -39,15 +40,25 @@ export const Navbar: React.FC = () => {
 
         {/* Center: Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className="px-3.5 py-2 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-all font-medium"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === '/' 
+              ? location.pathname === '/' 
+              : location.pathname.startsWith(link.href)
+            
+            return (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`px-3.5 py-2 rounded-xl text-sm transition-all font-medium ${
+                  isActive 
+                    ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)]' 
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
         </nav>
 
         {/* Right: Actions */}
