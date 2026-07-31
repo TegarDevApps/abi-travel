@@ -29,11 +29,13 @@ export const Navbar: React.FC = () => {
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src="/abi-white-padded.png" alt="Ajak Abi Travel" className="h-8 w-auto object-contain brightness-125" />
           <div className="hidden sm:block">
-            <p className="text-sm font-heading font-bold text-white leading-tight whitespace-nowrap">Ajak Abi Travel</p>
+            <p className="text-sm font-heading font-bold text-white leading-tight">Ajak Abi Travel</p>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <Badge variant="gold" size="sm" className="!text-[9px] !py-0.5 !px-1.5 !rounded-md font-mono flex items-center flex-row gap-1 whitespace-nowrap">
-                <Award className="w-2.5 h-2.5 shrink-0" />
-                <span>PPIU U.448/2024</span>
+              <Badge variant="gold" size="sm" className="!text-[9px] !py-0.5 !px-1.5 !rounded-md font-mono">
+                <span className="flex items-center gap-1 whitespace-nowrap">
+                  <Award className="w-2.5 h-2.5 shrink-0" />
+                  <span>PPIU U.448/2024</span>
+                </span>
               </Badge>
             </div>
           </div>
@@ -83,15 +85,13 @@ export const Navbar: React.FC = () => {
           ) : (
             <div className="hidden sm:flex items-center gap-2 shrink-0">
               <Link to="/login">
-                <Button variant="secondary" size="sm" className="!bg-white/5 !text-zinc-300 hover:!text-white !border-white/15 flex flex-row items-center gap-1.5 whitespace-nowrap">
-                  <LogIn className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t('Masuk', 'Sign In')}</span>
+                <Button variant="secondary" size="sm" className="!bg-white/5 !text-zinc-300 hover:!text-white !border-white/15 whitespace-nowrap" icon={<LogIn className="w-3.5 h-3.5 shrink-0" />}>
+                  {t('Masuk', 'Sign In')}
                 </Button>
               </Link>
               <Link to="/register">
-                <Button variant="gold" size="sm" className="!font-bold flex flex-row items-center gap-1.5 whitespace-nowrap">
-                  <UserPlus className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t('Daftar', 'Register')}</span>
+                <Button variant="gold" size="sm" className="!font-bold whitespace-nowrap" icon={<UserPlus className="w-3.5 h-3.5 shrink-0" />}>
+                  {t('Daftar', 'Register')}
                 </Button>
               </Link>
             </div>
@@ -104,9 +104,8 @@ export const Navbar: React.FC = () => {
             rel="noopener noreferrer"
             className="hidden sm:flex shrink-0"
           >
-            <Button variant="secondary" size="sm" className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 !text-xs flex flex-row items-center gap-1.5 whitespace-nowrap">
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>WhatsApp</span>
+            <Button variant="secondary" size="sm" className="!bg-emerald-600 hover:!bg-emerald-500 !text-white !border-emerald-500 !text-xs whitespace-nowrap" icon={<MessageCircle className="w-3.5 h-3.5 shrink-0" />}>
+              WhatsApp
             </Button>
           </a>
 
